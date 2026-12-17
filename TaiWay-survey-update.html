@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaiWay – Find your way in Taiwan</title>
+<meta name="claude:search" content="TaiWay is a prototype for international students in Taiwan, with reference-linked guides, multilingual translation and everyday communication phrases in Traditional Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fc,#0b1626);--card:light-dark(#fff,#13233a);--ink:light-dark(#14233a,#e6eef8);--mute:light-dark(#4e5b6e,#a9b8cc);--navy:#0f2a4a;--blue:light-dark(#2e6db4,#6fa3e0);--sky:light-dark(#dce9f8,#1d3557);--line:light-dark(#d3e2f3,#24405f);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+a{color:var(--blue)}button,input,textarea{font:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.trans-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}.tool-shortcut{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}.tool-shortcut:hover{border-color:var(--blue)}.tool-shortcut small{display:block;color:var(--mute);font-size:12px;margin-top:3px}.tool-shortcut>span:last-child{color:var(--blue);font-size:20px}.trans-title h3{font-size:24px;margin:0 0 12px}.quick-start{display:flex;flex-direction:column;gap:7px;margin:16px 0 0}.quick-start-btns{display:flex;gap:8px;flex-wrap:wrap}.quick-start-btns button{font-size:14px}.research-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.research-kpi{font:700 36px/1.1 'Inter Tight',Inter,sans-serif;color:var(--blue)}.research-grid p{margin:8px 0 0;font-size:14px;color:var(--mute)}.research-needs{max-width:880px}.need{margin:14px 0}.need>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:7px}.need>div:first-child b:last-child{white-space:nowrap}.need-track{height:10px;background:var(--sky);border-radius:99px;overflow:hidden}.need-track i{height:100%;display:block;background:var(--blue);border-radius:99px}@media(max-width:720px){.trans-tools{grid-template-columns:1fr;gap:8px;margin-bottom:18px}.research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-kpi{font-size:30px}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;z-index:5}
+@media(min-width:900px){header{position:sticky;top:0}}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px "Inter Tight",sans-serif;color:#fff;text-decoration:none}
+.logo i{width:38px;height:38px;border-radius:50%;background:#8fb8e6;display:grid;place-items:center}
+.logo b{color:#8fb8e6;font-weight:700}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#cfe0f5;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:#8fb8e6;color:#0f2a4a}
+.pilot{background:var(--sky);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#translate"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></i><span>Tai<b>Way</b></span></a>
+  <nav id="nav">
+    <a href="#translate">Translate &amp; communicate</a><a href="#ask">Ask TaiWay</a><a href="#guides">Step-by-step guides</a><a href="#documents">Document helper</a><a href="#safety">Stay safe</a><a href="#sources">Sources</a>
+  </nav>
+</div></header>
+<div class="pilot">Team 4 · Class project prototype · Always confirm with your university's international office.</div>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.hero p{color:#cfe0f5;max-width:34em;margin:0 0 18px}
+.promise{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.promise div{display:flex;gap:12px;align-items:center;background:#16375f;border-radius:14px;padding:12px 14px}
+.promise b{display:block}.promise span{color:#cfe0f5;font-size:14px}
+.dot{flex:none;width:38px;height:38px;border-radius:50%;background:#8fb8e6;color:#0f2a4a;display:grid;place-items:center;font-weight:700}
+.chat{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 18px 40px #0005;display:flex;flex-direction:column;height:min(640px,78vh)}
+.chat-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat-top b{font-family:"Inter Tight";font-size:18px}
+.status{font-size:13px;color:var(--mute)}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:88%;padding:12px 14px;border-radius:16px;white-space:pre-wrap}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--sky);border-bottom-left-radius:4px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.srcs a{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 10px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px}
+.chips button:hover{border-color:var(--blue)}
+form.ask{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+form.ask input{flex:1;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:600;min-height:44px}
+.btn:disabled{opacity:.5}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.promise{display:none}}
+</style>
+<main>
+<section id="v-ask" class="view">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Find your way in Taiwan</h1>
+      <p>Get practical guidance for settling in Taiwan, explore step-by-step checklists, and communicate with local people in your preferred language. Guide answers include links to their information sources.</p>
+      <div class="promise">
+        <div><span class="dot">1</span><div><b>Clear</b><span>Simple English, step by step</span></div></div>
+        <div><span class="dot">2</span><div><b>Reliable</b><span>Reference links for each supported topic</span></div></div>
+        <div><span class="dot">3</span><div><b>Always there</b><span>Built-in guides and everyday phrases</span></div></div>
+      </div>
+      <a class="home-translate" href="#translate">Translate &amp; communicate →</a>
+    </div>
+    <div class="chat" aria-label="Chat with TaiWay">
+      <div class="chat-top"><b>Ask TaiWay</b><span class="status" id="mode">Connecting…</span></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="ask" id="askForm"><input id="q" autocomplete="off" placeholder="e.g. How do I open a bank account?" aria-label="Your question"><button class="btn" id="send">Ask</button></form>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.page{padding:36px 0 56px}
+.page h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gcard{text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:160px}
+.gcard h3{font-size:20px}
+.bar{height:8px;border-radius:9px;background:var(--sky);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--blue);width:0}
+.detail{margin-top:22px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.steps label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px;cursor:pointer}
+.steps input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.steps input:checked+span{text-decoration:line-through;color:var(--mute)}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.docs span{background:var(--sky);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.note{border-left:4px solid var(--blue);padding:8px 12px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+</style>
+<style>
+[hidden]{display:none!important}.translate-intro{background:var(--navy);color:white;padding:34px 0 30px}.translate-intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}.translate-intro h2{font-size:clamp(30px,5vw,46px);margin-bottom:10px}.translate-intro p{color:#cfe0f5;max-width:48em;margin:0}.translation-main{padding:24px 20px 56px}.trans-card{padding:0;overflow:hidden}.language-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;padding:20px;border-bottom:1px solid var(--line)}.field-label{font-size:13px;font-weight:600;color:var(--mute);display:block;margin-bottom:6px}.language-row select,.phrase-toolbar select,.phrase-toolbar input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:var(--bg);width:100%;padding:11px 12px}.secondary{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;border-radius:10px;padding:9px 13px;min-height:44px;text-decoration:none}.secondary:hover,.phrase-card button:hover{border-color:var(--blue)}.swap{font-size:23px;min-width:48px;line-height:1}.translation-panes{display:grid;grid-template-columns:1fr 1fr}.pane{padding:20px;min-height:220px;display:flex;flex-direction:column;gap:8px}.pane+ .pane{border-left:1px solid var(--line);background:var(--bg)}.pane textarea{width:100%;border:0;outline-offset:3px;resize:vertical;min-height:126px;padding:4px 0;background:transparent;color:var(--ink);font-size:20px;line-height:1.55}.pane textarea::placeholder{font-size:17px;color:var(--mute)}.trans-result{font-size:clamp(20px,3vw,26px);white-space:pre-wrap;overflow-wrap:anywhere;min-height:126px;flex:1}.trans-result.placeholder{font-size:17px;color:var(--mute)}.counter{color:var(--mute);font-size:12px;margin-left:auto}.pane-actions,.translation-actions,.phrase-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.trans-meta{padding:12px 20px;border-top:1px solid var(--line)}.translation-actions{justify-content:space-between}.trans-meta p{font-size:13px;color:var(--mute);margin:8px 0 0}.trans-status{color:var(--mute);font-size:13px;min-height:20px}.trans-status.error{color:var(--warn)}.quick-note{font-size:13px;color:var(--mute)}.phrase-head{margin:36px 0 15px;display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}.phrase-head h3{font-size:26px;margin-bottom:5px}.phrase-head p{margin:0;color:var(--mute);font-size:14px}.phrase-toolbar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:10px;margin-bottom:14px}.category-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.category-tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;min-height:40px}.category-tabs button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}.phrase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}.phrase-card{display:flex;flex-direction:column;gap:8px}.phrase-cat{font-size:12px;color:var(--blue);font-weight:600}.phrase-native{font-size:15px;line-height:1.4}.phrase-zh{font-size:24px;font-weight:600;line-height:1.4;margin-top:3px}.phrase-pinyin{font-size:13px;color:var(--mute)}.phrase-actions{margin-top:auto;padding-top:6px}.phrase-actions button{font-size:13px;min-height:40px;padding:6px 10px}.phrase-empty{padding:24px;text-align:center;color:var(--mute)}.display-modal{width:min(720px,94vw);max-height:90vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 60px #0005}.display-modal::backdrop{background:#07162bd0}.display-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.display-text{font-size:clamp(32px,7vw,64px);line-height:1.45;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;margin:28px 0 14px}.display-context{color:var(--mute);font-size:18px;white-space:pre-wrap}.home-translate{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:11px 16px;border:1px solid #8fb8e6;border-radius:12px;color:#cfe0f5;text-decoration:none;font-weight:600}.home-translate:hover{background:#16375f}.doc-text{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:110px;background:var(--bg);color:var(--ink);resize:vertical}.notice{padding:14px 16px;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px}.btn{background:light-dark(#2e6db4,#3b79bd)}.me{background:light-dark(#2e6db4,#3b79bd)}@media(max-width:700px){.translation-panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}.pane{min-height:190px;padding:16px}.language-row{padding:15px;gap:6px}.language-row select{font-size:14px}.translation-actions{align-items:flex-start}.phrase-toolbar{grid-template-columns:1fr}.translate-intro .wrap{align-items:flex-start}.trans-meta{padding:12px 16px}.hero .chat{height:540px;max-height:78vh}}
+</style>
+<section id="v-translate" class="view" hidden>
+ <div class="translate-intro"><div class="wrap"><div><h2>Find your way in Taiwan</h2><p>Communicate with confidence. Translate everyday messages into Traditional Chinese, listen to Mandarin, or show ready-to-use phrases to people around you.</p></div></div></div>
+ <div class="wrap translation-main">
+  <div class="trans-tools" aria-label="Other student support tools"><a class="tool-shortcut" href="#ask"><span><b>Ask TaiWay</b><small>Get help with daily life</small></span><span aria-hidden="true">→</span></a><a class="tool-shortcut" href="#guides"><span><b>Step-by-step guides</b><small>Bank account, ARC, phone &amp; more</small></span><span aria-hidden="true">→</span></a><a class="tool-shortcut" href="#documents"><span><b>Document helper</b><small>Translate a Chinese text excerpt</small></span><span aria-hidden="true">→</span></a></div>
+  <div class="trans-title"><h3>Translate &amp; communicate</h3></div>
+  <div class="card trans-card" aria-label="Text translator">
+    <div class="language-row"><label><span class="field-label">From</span><select id="fromLang" aria-label="From language"></select></label><button class="secondary swap" type="button" id="swapLang" aria-label="Swap languages" title="Swap languages">⇄</button><label><span class="field-label">To</span><select id="toLang" aria-label="To language"></select></label></div>
+    <div class="translation-panes">
+     <div class="pane"><label class="field-label" for="transInput">Your message</label><textarea id="transInput" maxlength="500" dir="auto" placeholder="Type a question or message…"></textarea><div class="pane-actions"><button class="secondary" id="clearText" type="button">Clear</button><button class="secondary" id="speakInput" type="button">Listen</button><span class="counter" id="textCount">0 / 500 bytes</span></div></div>
+     <div class="pane"><span class="field-label">Translation</span><div class="trans-result placeholder" id="transResult" dir="auto" aria-live="polite">Your translation will appear here.</div><div class="pane-actions"><button class="secondary" id="speakResult" type="button" disabled>Listen</button><button class="secondary" id="copyResult" type="button" disabled>Copy</button><button class="secondary" id="showResult" type="button" disabled>Show full screen</button></div></div>
+    </div>
+    <div class="trans-meta"><div class="translation-actions"><div class="pane-actions"><button type="button" class="btn" id="translateBtn">Translate</button><a class="secondary" id="googleTranslate" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Open Google Translate ↗</a></div><div id="transStatus" class="trans-status" role="status" aria-live="polite">Common phrases work offline.</div></div><p>For other text, Translate sends your message to MyMemory, a third-party online translation service. Google Translate opens separately. Do not enter passport numbers, bank details, medical records or other private information. Machine translations can be inaccurate; confirm important information with a qualified person.</p></div>
+   </div>
+   <div class="quick-start"><b>Try a common situation</b><div class="quick-start-btns" id="quickStart"></div><span class="quick-note">Instant phrasebook translation; no connection required while this page is open.</span></div>
+   <div class="phrase-head"><div><h3>Everyday phrasebook</h3><p>Ready-to-use phrases in Traditional Chinese, with Mandarin pronunciation. No translation service needed.</p></div><span class="quick-note" id="phraseCount"></span></div>
+   <div class="phrase-toolbar"><label><span class="field-label">Find a phrase</span><input id="phraseSearch" type="search" placeholder="Search phrases, e.g. bank, menu, MRT"></label><label><span class="field-label">Your preferred language</span><select id="phraseLang"></select></label></div>
+   <div class="category-tabs" id="phraseCategories" aria-label="Situation filters"></div><div class="phrase-grid" id="phraseGrid"></div>
+   <div class="notice">For a live conversation, tap <b>Show</b> to display a phrase in large Chinese text. If the person replies in Chinese, switch the translator direction using ⇄ and type or paste their response.</div>
+ </div>
+</section>
+<dialog id="showPhrase" class="display-modal"><div class="display-top"><span class="field-label" id="displayLanguage">Traditional Chinese</span><button class="secondary" id="closeDisplay" type="button">Close ✕</button></div><div class="display-text" id="displayText" dir="auto"></div><p id="displayContext" class="display-context" dir="auto"></p><button class="btn" type="button" id="displaySpeak">Listen</button><div class="trans-status" id="displayStatus" role="status"></div></dialog>
+
+<section id="v-guides" class="view page" hidden><div class="wrap">
+  <h2>Step-by-step guides</h2>
+  <p class="lead">Checklists for the key tasks of your first months. Tick each step: your progress is saved in this browser.</p>
+  <div class="grid" id="guideGrid"></div>
+  <div class="card detail" id="guideDetail" hidden></div>
+</div></section>
+
+<style>
+.alert{border-left:6px solid var(--warn)}
+.alert h3{font-size:19px;margin-bottom:6px}
+.hot{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:26px}
+.hot .card b{font:700 34px "Inter Tight",sans-serif;color:var(--blue);display:block}
+</style>
+<section id="v-safety" class="view page" hidden><div class="wrap">
+  <h2>Stay safe: common scams</h2>
+  <p class="lead">Scammers often target newcomers who don't know the rules yet. If something feels wrong, stop and check.</p>
+  <div class="grid" id="scamGrid"></div>
+  <div class="hot" id="hotGrid"></div>
+</div></section>
+
+<style>
+.drop{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;background:var(--card)}
+.drop input{margin-top:12px}
+.doc-out{margin-top:18px;white-space:pre-wrap}
+.preview{max-width:260px;border-radius:12px;margin:12px auto 0;display:block}
+</style>
+<section id="v-documents" class="view page" hidden><div class="wrap">
+  <h2>Document helper</h2>
+  <p class="lead">Got a form, letter or notice in Chinese? Paste a short excerpt to translate it. Photo explanation requires an AI-enabled host and is not available in the standalone GitHub Pages version.</p>
+  <div class="card" style="margin-bottom:18px"><h3>Translate an excerpt</h3><label for="docText" class="muted">Paste non-sensitive text from your document.</label><textarea class="doc-text" id="docText" placeholder="貼上中文文字…" maxlength="500" dir="auto"></textarea><button type="button" class="btn" id="translateDocument">Open in translator</button> <span class="trans-status" id="docTextStatus" role="status"></span></div>
+  <div class="drop"><b>Preview a photo of your document</b><div class="muted" style="font-size:14px">JPG or PNG. Don't upload documents showing your passport or bank numbers.</div><input type="file" id="docFile" accept="image/*"><img id="docPrev" class="preview" alt="" hidden></div>
+  <div class="card doc-out" id="docOut" hidden></div>
+</div></section>
+
+<style>
+.src{display:flex;flex-direction:column;gap:6px}
+.src small{color:var(--mute)}
+footer{background:var(--navy);color:#cfe0f5;padding:26px 0;font-size:14px}
+footer b{color:#fff}
+</style>
+<section id="v-sources" class="view page" hidden><div class="wrap">
+  <h2>Information sources</h2>
+  <p class="lead">Reference sources for the built-in guides. Rules and requirements can change; consult the original source for current details. Translation is separate from these information sources.</p>
+  <div class="grid" id="srcGrid"></div>
+</div></section>
+<section class="view page" id="v-research" hidden><div class="wrap">
+  <h2>Designed around student needs</h2><p class="lead">Our survey explored international students' first months in Taiwan. Translation and communication were the most requested services.</p>
+  <div class="research-grid"><article class="card"><span class="research-kpi">89</span><p>Eligible respondents out of 90 total responses (Q1).</p></article><article class="card"><span class="research-kpi">82.0%</span><p>Arrived with no or beginner Chinese proficiency (Q3; 73/89).</p></article><article class="card"><span class="research-kpi">66.3%</span><p>Experienced language barriers when using existing resources (Q6; 59/89).</p></article><article class="card"><span class="research-kpi">69.7%</span><p>Reported likely or very likely hypothetical use of the platform (Q9; 62/89).</p></article></div>
+  <div class="card research-needs"><h3>Most requested digital support services</h3><p class="muted">Q8 · 89 eligible respondents · multiple selections</p>
+  <div class="need"><div><b>Multilingual translation and communication</b><b>71.9% · 64</b></div><div class="need-track"><i style="width:71.9%"></i></div></div>
+  <div class="need"><div><span>AI-powered assistant for everyday life</span><b>49.4% · 44</b></div><div class="need-track"><i style="width:49.4%"></i></div></div>
+  <div class="need"><div><span>Step-by-step administrative guidance</span><b>43.8% · 39</b></div><div class="need-track"><i style="width:43.8%"></i></div></div>
+  <div class="need"><div><span>Practical guidance for everyday life</span><b>32.6% · 29</b></div><div class="need-track"><i style="width:32.6%"></i></div></div>
+  <div class="need"><div><span>Centralized information with links</span><b>18.0% · 16</b></div><div class="need-track"><i style="width:18%"></i></div></div>
+  <p class="quick-note">Other: 1 (1.1%); none of the above: 2 (2.2%).</p></div>
+  <div class="notice"><b>Research status:</b> These figures measure reported needs and intended use, not the accuracy or effectiveness of TaiWay. Product evaluation with students is a separate next step. Source: Team 4 survey, December 2026.</div>
+  <p><a class="secondary" href="#translate">Back to TaiWay</a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><b>TaiWay</b> · Pilot built by Team 4 (Rakia, Cintia, Sirine, Juliette) · Sustainability and ESG Data Analytics, National Taipei University, Fall 2026. <a href="#research" style="color:#cfe0f5;font-weight:600">About our research</a> · TaiWay gives general information, not legal advice. Rules can change: always check the official source.</div></footer>
+
+<script>
+{
+const SRC = {
+  nia: ["National Immigration Agency – Student ARC online application", "https://coa.immigration.gov.tw/coa-frontend/student/entry"],
+  niaGuide: ["NIA – Guidelines for foreign students' residence", "https://www.immigration.gov.tw/5475/5478/141465/141469/367180/cp_news"],
+  niaDocs: ["NIA – Documents for an ARC application", "https://www.immigration.gov.tw/media/80228/instructions-on-document-submission-in-applications-by-foreign-nationals-for-an-alien-resident-certificate-or-its-extension-or-replacement-or-change-of-reason-for-residence.pdf"],
+  nhi: ["National Health Insurance Administration (English)", "https://www.nhi.gov.tw/en/np-24-2.html"],
+  ntuNhi: ["NTU Office of International Affairs – NHI guide", "https://oia.ntu.edu.tw/en/internationalstudents/degreestudent/survivalguide/NHI"],
+  post: ["Chunghwa Post – postal savings account", "https://www.post.gov.tw/post/internet/index.jsp"],
+  nccuBank: ["NCCU – Banking guide for international students", "https://oic.nccu.edu.tw/Post/508"],
+  hotline: ["NIA – Foreigners in Taiwan Hotline 1990", "https://www.immigration.gov.tw/5475/5478/6928/6940/204896/204917/cp_news"],
+  fraud: ["165 Anti-Fraud Network (National Police Agency)", "https://165.npa.gov.tw/"],
+  moi: ["Ministry of the Interior – Combating fraud", "https://www.moi.gov.tw/English/cp.aspx?n=7608"],
+  sim: ["Taipei Times – SIM cards need two IDs (2026)", "https://www.taipeitimes.com/News/taiwan/archives/2026/06/21/2003859477"]
+};
+
+const KB = [
+ {id:"arc", title:"Residence card (ARC)", icon:"ID", keys:["arc","residence","resident","visa","immigration","nia","certificate"],
+  summary:"The Alien Resident Certificate (ARC) is your ID card in Taiwan. You apply online with the National Immigration Agency (NIA) soon after you arrive.",
+  docs:["Passport","Resident visa","Photo","Proof of enrollment or admission","Proof of accommodation"],
+  steps:["Check the deadline: the NIA says within 15 days of entering Taiwan with a resident visa (some universities give 30 days – ask your international office).","Create an account on the NIA online system for foreign students.","Fill in the form and upload your documents.","Wait for approval, then pay within 5 working days.","Download your electronic ARC, or collect the smart-chip card at the NIA service center you chose.","Later: report a new address within 15 days, and renew within 30 days before the card expires."],
+  note:"If your documents are incomplete, the NIA gives you 15 days to fix them. NIA customer service: 02-2796-7162.",
+  src:["nia","niaGuide","niaDocs"]},
+ {id:"bank", title:"Bank or post office account", icon:"NT$", keys:["bank","account","money","post office","postal","atm","deposit","scholarship"],
+  summary:"Most students open a postal savings account at Chunghwa Post, which works like a bank. You must go in person.",
+  docs:["ARC","Passport (second ID)","Student ID or proof of enrollment","Personal seal (some branches)","A small first deposit"],
+  steps:["Get your ARC first. No ARC yet? Ask the NIA for a ‘Uniform ID number’ with your passport.","Choose a post office or bank – your university may have a partner bank for scholarships.","Bring your documents and go in person (no proxy). Some branches ask you to book first.","Fill in the new account form at the counter.","Make the first deposit and ask for online banking and the app."],
+  note:"Requirements vary by institution and branch. Confirm the current document requirements and eligibility with the bank or your university before you go.",
+  src:["post","nccuBank"]},
+ {id:"nhi", title:"Health insurance (NHI)", icon:"+", keys:["health","insurance","nhi","doctor","hospital","clinic","sick","medical"],
+  summary:"International students with an ARC must join Taiwan's National Health Insurance (NHI) after 6 months of continuous residence. Before that, you need group or private medical insurance.",
+  docs:["ARC (copy, front and back)","Photo for the NHI card"],
+  steps:["From arrival to month 6: join your university's group medical insurance, or bring private insurance.","Count your 6 months from your ARC date. One trip abroad of less than 30 days is allowed (those days are added).","At 6 months, your university's international office helps you enroll in the NHI and get your NHI card.","Pay the monthly premium through your school (NT$826 per month at most universities in 2025–2026)."],
+  note:"Leaving Taiwan for more than 30 days, or more than once, restarts the 6-month count.",
+  src:["ntuNhi","nhi"]},
+ {id:"sim", title:"Phone number & SIM card", icon:"SIM", keys:["phone","sim","mobile","telecom","number","internet","data"],
+  summary:"You can buy a SIM card at a telecom store. Because of anti-fraud rules, you must show two forms of ID.",
+  docs:["Passport","ARC or student ID (second ID)"],
+  steps:["Go to a store of a main telecom company with your two IDs.","Choose prepaid or a monthly plan (a monthly plan may require your ARC).","Never lend your SIM card or phone number to anyone: it is illegal and used for fraud."],
+  note:"Your phone number is often needed for your bank account and apps, so do this early.",
+  src:["sim","moi"]},
+ {id:"housing", title:"Finding housing safely", icon:"⌂", keys:["housing","rent","apartment","room","landlord","deposit","lease","accommodation","scam"],
+  summary:"Housing scams are common. Never pay before you have visited the place and signed a contract.",
+  docs:["Passport or ARC","Written lease contract"],
+  steps:["Ask your university first: many have dorms or lists of trusted housing.","Visit the room in person, or ask a friend to visit for you.","Check that the person is really the owner or a licensed agent.","Sign a written contract before paying any deposit.","After you move: report your new address to the NIA within 15 days."],
+  note:"If someone pushes you to pay quickly, or only by transfer before a visit, stop and call 165.",
+  src:["fraud","moi"]}
+];
+
+const SCAMS = [
+ ["Rental deposit scam","A cheap room online, but the ‘landlord’ is abroad and wants a deposit by transfer before you visit."],
+ ["Fake ‘official’ calls","Someone says they are the police, immigration or your bank and asks you to move money. Real officials never ask that by phone."],
+ ["Verification codes & QR codes","Never share an SMS code, a payment code or a QR code, even with someone who seems friendly."],
+ ["Lending your account or SIM","Someone offers money or a job if you lend your bank account or SIM card. This is used for fraud and is illegal."],
+ ["‘Free gift’ posts","Free phones or big discounts on social media that move you to a private LINE chat."],
+ ["Fake payment links","SMS about a toll, a parcel or a tax refund with a link to pay. Don't click: check on the official website."]];
+const HOT = [["165","Anti-fraud hotline (police)"],["1990","Foreigners in Taiwan Hotline, free, 7 languages"],["110","Police emergency"],["119","Fire and ambulance"]];
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+// ---------- routing ----------
+const views = ["translate","ask","guides","documents","safety","sources","research"];
+function route(){
+  const h = location.hash.slice(1), v = views.includes(h) ? h : "translate";
+  views.forEach(x => { $("#v-"+x).hidden = x !== v; });
+  window.scrollTo(0,0);
+  document.querySelectorAll("#nav a").forEach(a => { if (a.getAttribute("href") !== "#"+v) a.removeAttribute("aria-current"); else a.setAttribute("aria-current","page"); });
+}
+addEventListener("hashchange", route); route();
+
+// ---------- guides ----------
+const prog = store.get("taiway-progress") || {};
+function pct(g){ const d = prog[g.id] || []; return Math.round(100 * d.filter(Boolean).length / g.steps.length); }
+function renderGrid(){
+  const grid = $("#guideGrid"); grid.textContent = "";
+  KB.forEach(g => {
+    const b = el("button","card gcard"); b.type = "button";
+    b.append(el("span","dot",g.icon), el("h3",null,g.title), el("span","muted",g.summary.split(".")[0] + "."));
+    const bar = el("div","bar"), i = el("i"); i.style.width = pct(g)+"%"; bar.append(i); b.append(bar, el("small","muted", pct(g)+"% done"));
+    b.addEventListener("click", () => openGuide(g.id)); grid.append(b);
+  });
+}
+function openGuide(id){
+  const g = KB.find(x => x.id === id), d = $("#guideDetail"); d.textContent = ""; d.hidden = false;
+  d.append(el("h3",null,g.title), el("p","muted",g.summary), el("b",null,"Documents you need"));
+  const docs = el("div","docs"); g.docs.forEach(x => docs.append(el("span",null,x))); d.append(docs);
+  const ol = el("ol","steps"); prog[g.id] = prog[g.id] || [];
+  g.steps.forEach((s,i) => { const li = el("li"), lab = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!prog[g.id][i];
+    cb.addEventListener("change", () => { prog[g.id][i] = cb.checked; store.set("taiway-progress", prog); renderGrid(); });
+    lab.append(cb, el("span",null,(i+1)+". "+s)); li.append(lab); ol.append(li); });
+  d.append(ol, el("div","note",g.note));
+  const src = el("div","srcs"); g.src.forEach(k => { const a = el("a",null,"Source: "+SRC[k][0]); a.href = SRC[k][1]; a.target = "_blank"; a.rel = "noopener"; src.append(a); }); d.append(src);
+  d.scrollIntoView({behavior:"smooth", block:"start"});
+}
+renderGrid();
+
+// ---------- safety & sources ----------
+SCAMS.forEach(([t,x]) => { const c = el("div","card alert"); c.append(el("h3",null,t), el("p","muted",x)); $("#scamGrid").append(c); });
+HOT.forEach(([n,t]) => { const c = el("div","card"); c.append(el("b",null,n), el("span",null,t)); $("#hotGrid").append(c); });
+Object.values(SRC).forEach(([t,u]) => { const c = el("div","card src"), a = el("a",null,t); a.href = u; a.target = "_blank"; a.rel = "noopener"; c.append(a, el("small",null,new URL(u).hostname)); $("#srcGrid").append(c); });
+
+// ---------- chat ----------
+const log = $("#log"); let sample = null; const history = [];
+function addMsg(who, text){ const m = el("div","msg "+(who==="me"?"me":"bot"),text); log.append(m); log.scrollTop = log.scrollHeight; return m; }
+function addSources(m, keys){ const s = el("div","srcs"); keys.filter(k => SRC[k]).forEach(k => { const a = el("a",null,"✓ "+SRC[k][0]); a.href = SRC[k][1]; a.target="_blank"; a.rel="noopener"; s.append(a); }); if (s.childNodes.length) m.append(s); }
+function match(q){ q = q.toLowerCase(); let best = null, sc = 0; KB.forEach(g => { const n = g.keys.filter(k => q.includes(k)).length; if (n > sc){ sc = n; best = g; } }); return best; }
+function offlineAnswer(q){
+  const g = match(q);
+  if (!g) return {text:"I don't have checked information about this yet. Please ask your university's international office, or call the free Foreigners in Taiwan Hotline: 1990.", src:["hotline"]};
+  return {text: g.summary + "\n\nYou need: " + g.docs.join(", ") + ".\n\nSteps:\n" + g.steps.map((s,i)=>(i+1)+". "+s).join("\n") + "\n\nTip: " + g.note, src:g.src};
+}
+const KBTEXT = KB.map(g => `[${g.id}] ${g.title}\nSummary: ${g.summary}\nDocuments: ${g.docs.join("; ")}\nSteps: ${g.steps.join(" | ")}\nNote: ${g.note}\nSources: ${g.src.join(", ")}`).join("\n\n")
+  + "\n\n[scams] " + SCAMS.map(s => s.join(": ")).join(" | ") + "\n[hotlines] " + HOT.map(h => h.join(" = ")).join(" | ") + " (source: hotline, fraud)";
+const SYS = `You are TaiWay, a friendly assistant for international students in Taiwan.
+Rules:
+- Answer ONLY with facts from the KNOWLEDGE BASE below. Never invent rules, deadlines, prices or phone numbers.
+- If the knowledge base does not cover the question, say so in one sentence and suggest the university international office or the free 1990 hotline.
+- Use simple English (or the student's language if they write in another language), short sentences, and numbered steps when there is a process.
+- Keep answers under 150 words.
+- On the very last line, write: SOURCES: followed by the source ids you used, comma-separated, chosen only from: ${Object.keys(SRC).join(", ")}.
+
+KNOWLEDGE BASE:
+${KBTEXT}`;
+
+async function ask(q){
+  q = q.trim(); if (!q) return; addMsg("me", q); $("#q").value = ""; $("#send").disabled = true;
+  const m = addMsg("bot", "…");
+  try {
+    if (!sample) throw {code:"offline"};
+    history.push({role:"user", content:q});
+    const msgs = [{role:"user", content: SYS + "\n\nStudent question: " + history[0].content}];
+    for (let i = 1; i < history.length; i++) msgs.push(history[i]);
+    const res = await sample(msgs, {cache:false, modelTier:"quick", onText:({text}) => { m.textContent = text.replace(/\n?SOURCES:.*$/s,"").trim() || "…"; log.scrollTop = log.scrollHeight; }});
+    const full = res.text || ""; const sm = full.match(/SOURCES:\s*(.*)$/m);
+    const clean = full.replace(/\n?SOURCES:.*$/s,"").trim(); m.textContent = clean;
+    history.push({role:"assistant", content: full});
+    addSources(m, sm ? sm[1].split(",").map(s => s.trim()) : []);
+  } catch (e) {
+    if (e && e.code === "not_granted") { sample = null; $("#mode").textContent = "Offline mode (guides only)"; }
+    if (e && e.code === "rate_limited") $("#mode").textContent = "Busy – showing a guide answer";
+    const a = offlineAnswer(q); m.textContent = a.text; addSources(m, a.src);
+    if(match(q)?.id==='bank'){const link=el('a','secondary','Practice what to say at the bank →');link.href='#translate';link.addEventListener('click',()=>{selectBankPhrases();});m.append(el('div','srcs'),link);}
+  } finally { $("#send").disabled = false; log.scrollTop = log.scrollHeight; }
+}
+$("#askForm").addEventListener("submit", e => { e.preventDefault(); ask($("#q").value); });
+["How do I open a bank account?","When must I apply for my ARC?","When can I join the health insurance?","Is this rental offer a scam?"].forEach(t => { const b = el("button",null,t); b.type = "button"; b.addEventListener("click", () => ask(t)); $("#chips").append(b); });
+addMsg("bot","Hi! I'm TaiWay. Ask me anything about settling in Taiwan: your residence card, bank account, phone, health insurance or housing. I’ll show you reference links for the supported topics. For everyday conversations, try Translate & communicate.");
+$("#mode").textContent = "Prototype · guide mode";
+(async () => { try { const c = window.claude; const s = c && await c.use("sample"); if (s) { sample = s; $("#mode").textContent = "AI mode · official sources only"; } } catch {} })();
+
+// ---------- document helper ----------
+$("#docFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return; const out = $("#docOut"), img = $("#docPrev");
+  img.src = URL.createObjectURL(f); img.hidden = false; out.hidden = false; out.textContent = "Reading your document…";
+  try {
+    if (!sample) throw {code:"offline"};
+    const lim = await sample.limits(); if (!lim || !lim.images) throw {code:"noimg"};
+    await sample("You help international students in Taiwan understand documents. Look at this image. In simple English: 1) say what kind of document it is, 2) explain the important information (dates, amounts, who sent it), 3) list what the student needs to do, step by step. If you cannot read it clearly, say so. Do not guess deadlines. End by suggesting they confirm with their university international office or the 1990 hotline.", {images:[f], cache:false, onText:({text}) => { out.textContent = text; }});
+  } catch (err) {
+    out.textContent = "Photo preview only: AI document reading is not available in the standalone version. Copy non-sensitive text manually into the translator above, or ask your university international office for help.";
+  }
+});
+// ---------- multilingual communication (local phrasebook + explicit online translation) ----------
+const LANG = {en:['English','en-US'], 'zh-TW':['中文（繁體） · Traditional Chinese','zh-TW'], fr:['Français · French','fr-FR'], es:['Español · Spanish','es-ES'], ar:['العربية · Arabic','ar-SA'], id:['Bahasa Indonesia','id-ID'], vi:['Tiếng Việt · Vietnamese','vi-VN']};
+const IDX = {en:1,'zh-TW':2,fr:4,es:5,ar:6,id:7,vi:8};
+const PHRASES = [["Everyday", "Excuse me, I don't speak Chinese very well.", "不好意思，我的中文不太好。", "Bù hǎoyìsi, wǒ de Zhōngwén bú tài hǎo.", "Excusez-moi, je ne parle pas très bien chinois.", "Disculpe, no hablo muy bien chino.", "عذرًا، لا أتحدث الصينية جيدًا.", "Permisi, bahasa Mandarin saya kurang lancar.", "Xin lỗi, tôi nói tiếng Trung không giỏi."], ["Everyday", "Can you speak more slowly, please?", "請問，您可以說慢一點嗎？", "Qǐngwèn, nín kěyǐ shuō màn yìdiǎn ma?", "Pouvez-vous parler plus lentement, s'il vous plaît ?", "¿Puede hablar más despacio, por favor?", "هل يمكنك التحدث ببطء أكثر، من فضلك؟", "Bisa bicara lebih pelan, tolong?", "Bạn có thể nói chậm hơn được không?"], ["Everyday", "Could you write that down for me?", "可以請您幫我寫下來嗎？", "Kěyǐ qǐng nín bāng wǒ xiě xiàlái ma?", "Pourriez-vous me l'écrire ?", "¿Podría escribírmelo?", "هل يمكنك كتابة ذلك لي؟", "Bisakah Anda menuliskannya untuk saya?", "Bạn có thể viết ra giúp tôi không?"], ["Everyday", "Thank you for your help.", "謝謝您的幫忙。", "Xièxie nín de bāngmáng.", "Merci pour votre aide.", "Gracias por su ayuda.", "شكرًا على مساعدتك.", "Terima kasih atas bantuan Anda.", "Cảm ơn bạn đã giúp đỡ."], ["Banking", "I'd like to open a bank account.", "您好，我想開一個銀行帳戶。", "Nín hǎo, wǒ xiǎng kāi yí ge yínháng zhànghù.", "Bonjour, je voudrais ouvrir un compte bancaire.", "Hola, quisiera abrir una cuenta bancaria.", "مرحبًا، أود فتح حساب مصرفي.", "Halo, saya ingin membuka rekening bank.", "Xin chào, tôi muốn mở một tài khoản ngân hàng."], ["Banking", "Which documents do I need to bring?", "請問，我需要帶哪些文件？", "Qǐngwèn, wǒ xūyào dài nǎxiē wénjiàn?", "Quels documents dois-je apporter ?", "¿Qué documentos necesito llevar?", "ما المستندات التي أحتاج إلى إحضارها؟", "Dokumen apa saja yang perlu saya bawa?", "Tôi cần mang theo những giấy tờ gì?"], ["Banking", "Is there an English version of this form?", "請問，這份表格有英文版嗎？", "Qǐngwèn, zhè fèn biǎogé yǒu Yīngwén bǎn ma?", "Existe-t-il une version anglaise de ce formulaire ?", "¿Hay una versión en inglés de este formulario?", "هل توجد نسخة إنجليزية من هذا النموذج؟", "Apakah ada versi bahasa Inggris dari formulir ini?", "Mẫu đơn này có bản tiếng Anh không?"], ["Banking", "Could you explain the fees?", "可以請您說明費用嗎？", "Kěyǐ qǐng nín shuōmíng fèiyòng ma?", "Pourriez-vous m'expliquer les frais ?", "¿Podría explicarme las comisiones?", "هل يمكنك توضيح الرسوم؟", "Bisakah Anda menjelaskan biayanya?", "Bạn có thể giải thích các khoản phí không?"], ["Food", "Could I have an English menu?", "請問，有英文菜單嗎？", "Qǐngwèn, yǒu Yīngwén càidān ma?", "Pourrais-je avoir un menu en anglais ?", "¿Podría traerme un menú en inglés?", "هل توجد قائمة طعام باللغة الإنجليزية؟", "Apakah ada menu bahasa Inggris?", "Có thực đơn tiếng Anh không?"], ["Food", "Is this dish vegetarian?", "請問，這道菜是素食嗎？", "Qǐngwèn, zhè dào cài shì sùshí ma?", "Ce plat est-il végétarien ?", "¿Este plato es vegetariano?", "هل هذا الطبق نباتي؟", "Apakah hidangan ini vegetarian?", "Món này có phải đồ chay không?"], ["Food", "Does this contain pork?", "請問，這個有豬肉嗎？", "Qǐngwèn, zhège yǒu zhūròu ma?", "Est-ce que cela contient du porc ?", "¿Esto contiene cerdo?", "هل يحتوي هذا على لحم الخنزير؟", "Apakah ini mengandung daging babi?", "Món này có thịt heo không?"], ["Food", "How much does this cost?", "請問，這個多少錢？", "Qǐngwèn, zhège duōshǎo qián?", "Combien cela coûte-t-il ?", "¿Cuánto cuesta esto?", "كم سعر هذا؟", "Berapa harganya?", "Cái này giá bao nhiêu?"], ["Transport", "Where is the nearest MRT station?", "請問，最近的捷運站在哪裡？", "Qǐngwèn, zuìjìn de jiéyùn zhàn zài nǎlǐ?", "Où est la station de métro la plus proche ?", "¿Dónde está la estación de metro más cercana?", "أين أقرب محطة مترو؟", "Di mana stasiun MRT terdekat?", "Ga MRT gần nhất ở đâu?"], ["Transport", "Does this bus go to the train station?", "請問，這班公車有到火車站嗎？", "Qǐngwèn, zhè bān gōngchē yǒu dào huǒchē zhàn ma?", "Ce bus va-t-il à la gare ?", "¿Este autobús va a la estación de tren?", "هل تذهب هذه الحافلة إلى محطة القطار؟", "Apakah bus ini menuju stasiun kereta?", "Xe buýt này có đến ga tàu không?"], ["Transport", "I would like to top up my EasyCard.", "您好，我想幫悠遊卡加值。", "Nín hǎo, wǒ xiǎng bāng Yōuyóukǎ jiāzhí.", "Bonjour, je voudrais recharger mon EasyCard.", "Hola, quisiera recargar mi EasyCard.", "مرحبًا، أود شحن بطاقة EasyCard الخاصة بي.", "Halo, saya ingin mengisi ulang EasyCard.", "Xin chào, tôi muốn nạp tiền vào thẻ EasyCard."], ["Housing", "Can I visit the room before paying?", "我可以先看房，再付款嗎？", "Wǒ kěyǐ xiān kàn fáng, zài fùkuǎn ma?", "Puis-je visiter la chambre avant de payer ?", "¿Puedo visitar la habitación antes de pagar?", "هل يمكنني معاينة الغرفة قبل الدفع؟", "Bolehkah saya melihat kamar sebelum membayar?", "Tôi có thể xem phòng trước khi trả tiền không?"], ["Housing", "Are water and electricity included in the rent?", "請問，租金包含水電費嗎？", "Qǐngwèn, zūjīn bāohán shuǐdiàn fèi ma?", "L'eau et l'électricité sont-elles comprises dans le loyer ?", "¿El alquiler incluye agua y electricidad?", "هل يشمل الإيجار رسوم الماء والكهرباء؟", "Apakah biaya air dan listrik termasuk dalam sewa?", "Tiền thuê có bao gồm tiền điện nước không?"], ["Housing", "Can I read the rental contract first?", "我可以先看租約嗎？", "Wǒ kěyǐ xiān kàn zūyuē ma?", "Puis-je d'abord lire le contrat de location ?", "¿Puedo leer primero el contrato de alquiler?", "هل يمكنني قراءة عقد الإيجار أولًا؟", "Bolehkah saya membaca kontrak sewa terlebih dahulu?", "Tôi có thể đọc hợp đồng thuê nhà trước không?"], ["Campus & services", "Where is the international office?", "請問，國際事務處在哪裡？", "Qǐngwèn, guójì shìwù chù zài nǎlǐ?", "Où se trouve le bureau des relations internationales ?", "¿Dónde está la oficina de asuntos internacionales?", "أين مكتب الشؤون الدولية؟", "Di mana kantor urusan internasional?", "Văn phòng hợp tác quốc tế ở đâu?"], ["Campus & services", "I am an international student.", "我是國際學生。", "Wǒ shì guójì xuéshēng.", "Je suis étudiant international.", "Soy estudiante internacional.", "أنا طالب دولي.", "Saya mahasiswa internasional.", "Tôi là sinh viên quốc tế."], ["Campus & services", "Could you help me fill out this form?", "可以請您幫我填這份表格嗎？", "Kěyǐ qǐng nín bāng wǒ tián zhè fèn biǎogé ma?", "Pourriez-vous m'aider à remplir ce formulaire ?", "¿Podría ayudarme a rellenar este formulario?", "هل يمكنك مساعدتي في ملء هذا النموذج؟", "Bisakah Anda membantu saya mengisi formulir ini?", "Bạn có thể giúp tôi điền mẫu đơn này không?"], ["Campus & services", "I'd like to buy a prepaid SIM card.", "您好，我想買預付卡。", "Nín hǎo, wǒ xiǎng mǎi yùfù kǎ.", "Bonjour, je voudrais acheter une carte SIM prépayée.", "Hola, quisiera comprar una tarjeta SIM prepago.", "مرحبًا، أود شراء شريحة هاتف مسبقة الدفع.", "Halo, saya ingin membeli kartu SIM prabayar.", "Xin chào, tôi muốn mua SIM trả trước."], ["Healthcare", "Is there a doctor who speaks English?", "請問，有會說英文的醫生嗎？", "Qǐngwèn, yǒu huì shuō Yīngwén de yīshēng ma?", "Y a-t-il un médecin qui parle anglais ?", "¿Hay algún médico que hable inglés?", "هل يوجد طبيب يتحدث الإنجليزية؟", "Apakah ada dokter yang bisa berbahasa Inggris?", "Có bác sĩ nào nói tiếng Anh không?"], ["Healthcare", "I would like to make an appointment.", "您好，我想掛號。", "Nín hǎo, wǒ xiǎng guàhào.", "Bonjour, je voudrais prendre rendez-vous.", "Hola, quisiera pedir una cita médica.", "مرحبًا، أود حجز موعد طبي.", "Halo, saya ingin membuat janji berobat.", "Xin chào, tôi muốn đặt lịch khám."], ["Healthcare", "I need an interpreter.", "我需要口譯人員。", "Wǒ xūyào kǒuyì rényuán.", "J'ai besoin d'un interprète.", "Necesito un intérprete.", "أحتاج إلى مترجم شفهي.", "Saya membutuhkan juru bahasa.", "Tôi cần phiên dịch viên."]];
+const from = $('#fromLang'), to = $('#toLang'), pin = $('#transInput'), pout = $('#transResult'), phraseLang = $('#phraseLang');
+const answerButtons = ['#speakResult','#copyResult','#showResult'];
+let translated = '', resultLang = 'zh-TW', resultContext = '', category = 'All', activeRequest = 0;
+function makeOption(value,label){const o=el('option',null,label);o.value=value;return o;}
+for(const [k,[label]] of Object.entries(LANG)){from.append(makeOption(k,label));to.append(makeOption(k,label));if(k!=='zh-TW')phraseLang.append(makeOption(k,label));}
+from.value='en';to.value='zh-TW';phraseLang.value='en';
+function status(msg,error=false){const s=$('#transStatus');s.textContent=msg;s.classList.toggle('error',error);}
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,'');}
+function byteCount(s){return new TextEncoder().encode(s).length;}
+function renderEmpty(){translated='';resultContext='';pout.textContent='Your translation will appear here.';pout.lang=to.value;pout.classList.add('placeholder');answerButtons.forEach(s=>$(s).disabled=true);}
+function setResult(txt,lang,context,source){translated=txt;resultLang=lang;resultContext=context;pout.textContent=txt;pout.lang=lang;pout.classList.remove('placeholder');answerButtons.forEach(s=>$(s).disabled=false);status(source);}
+function refreshInput(){activeRequest++;$('#translateBtn').disabled=false;renderEmpty();const n=byteCount(pin.value);$('#textCount').textContent=n+' / 500 bytes';$('#textCount').style.color=n>500?'var(--warn)':'';pin.lang=from.value;const u=new URL('https://translate.google.com/');u.searchParams.set('sl',from.value==='zh-TW'?'zh-TW':from.value);u.searchParams.set('tl',to.value==='zh-TW'?'zh-TW':to.value);u.searchParams.set('text',pin.value);u.searchParams.set('op','translate');$('#googleTranslate').href=u.href;status('Common phrases work offline.');}
+function samePair(edited){if(from.value===to.value){if(edited===from)to.value=from.value==='zh-TW'?'en':'zh-TW';else from.value=to.value==='zh-TW'?'en':'zh-TW';}}
+function localMatch(text,a,b){const s=norm(text);return PHRASES.find(p=>norm(p[IDX[a]])===s)?.[IDX[b]];}
+async function translate(){
+ const value=pin.value.trim(), a=from.value,b=to.value;if(!value){status('Enter a message first.',true);pin.focus();return;}
+ const local=localMatch(value,a,b);const id=++activeRequest;renderEmpty();
+ if(local){setResult(local,b,value,'Offline phrasebook · ready to show');return;}
+ if(byteCount(value)>500){status('This message is over the online service’s 500-byte limit. Shorten it or use Google Translate.',true);return;}
+ // Only called by a deliberate click on Translate; no inputs are stored or sent on typing.
+ $('#translateBtn').disabled=true;status('Translating with MyMemory…');
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);
+ try{
+  const url=new URL('https://api.mymemory.translated.net/get');url.searchParams.set('q',value);url.searchParams.set('langpair',a+'|'+b);
+  const res=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('Network response');const d=await res.json();
+  if(Number(d.responseStatus)!==200||!d.responseData?.translatedText||d.quotaFinished)throw Error('Translation unavailable');
+  if(id!==activeRequest)return;
+  const output=String(d.responseData.translatedText).replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+  setResult(output,b,value,'Online translation · MyMemory (please verify)');
+ }catch(e){if(id===activeRequest)status('Online translation unavailable. Try Google Translate or choose an offline phrase below.',true);}
+ finally{clearTimeout(timer);if(id===activeRequest)$('#translateBtn').disabled=false;}
+}
+function speak(text,lang,report){
+ if(!text.trim()){report('Enter or choose a phrase first.');return;}
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){report('Audio playback is not supported on this device.');return;}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LANG[lang]?.[1]||lang;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().split('-')[0]===u.lang.toLowerCase().split('-')[0]);if(voice)u.voice=voice;u.rate=.86;u.onstart=()=>report('Playing audio…');u.onend=()=>report('Audio finished.');u.onerror=()=>report('No voice is available for this language on this device.');speechSynthesis.speak(u);}catch{report('No voice is available on this device.');}
+}
+async function copyText(text,report){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const t=el('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy');}report('Copied to clipboard.');}catch{report('Copy unavailable: select the translation manually.');}}
+let displayValue='',displayLang='zh-TW';
+function showMessage(txt,lang,context){displayValue=txt;displayLang=lang;$('#displayLanguage').textContent=LANG[lang][0];$('#displayText').textContent=txt;$('#displayText').lang=lang;$('#displayContext').textContent=context||'';$('#displayStatus').textContent='';$('#showPhrase').showModal();}
+$('#closeDisplay').onclick=()=>$('#showPhrase').close();$('#displaySpeak').onclick=()=>speak(displayValue,displayLang,t=>$('#displayStatus').textContent=t);$('#showPhrase').addEventListener('close',()=>{if('speechSynthesis' in window)speechSynthesis.cancel();});
+pin.addEventListener('input',refreshInput);from.onchange=()=>{samePair(from);refreshInput();};to.onchange=()=>{samePair(to);refreshInput();};
+$('#swapLang').onclick=()=>{const a=from.value,s=translated;from.value=to.value;to.value=a;if(s)pin.value=s;else pin.value='';refreshInput();pin.focus();};
+$('#clearText').onclick=()=>{pin.value='';refreshInput();pin.focus();};$('#translateBtn').onclick=translate;
+$('#speakInput').onclick=()=>speak(pin.value,from.value,status);$('#speakResult').onclick=()=>speak(translated,resultLang,status);$('#copyResult').onclick=()=>copyText(translated,status);$('#showResult').onclick=()=>showMessage(translated,resultLang,resultContext);
+$('#googleTranslate').addEventListener('click',e=>{if(!pin.value.trim()){e.preventDefault();status('Enter a message before opening Google Translate.',true);pin.focus();}});
+function renderPhrases(){
+ const grid=$('#phraseGrid');grid.textContent='';const lang=phraseLang.value;const query=norm($('#phraseSearch').value);const filtered=PHRASES.filter(p=>(category==='All'||p[0]===category)&&(!query||p.some(x=>norm(x).includes(query))));$('#phraseCount').textContent=filtered.length+' of '+PHRASES.length+' phrases';
+ document.querySelectorAll('#phraseCategories button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===category)));
+ if(!filtered.length){grid.append(el('div','card phrase-empty','No matching phrases. Try another word or situation.'));return;}
+ for(const p of filtered){const card=el('article','card phrase-card'), cat=el('div','phrase-cat',p[0]), native=el('div','phrase-native',p[IDX[lang]]), zh=el('div','phrase-zh',p[2]), roman=el('div','phrase-pinyin',p[3]);native.lang=lang;native.dir='auto';zh.lang='zh-TW';roman.lang='zh-Latn';const actions=el('div','phrase-actions');const cardStatus=el('div','trans-status');cardStatus.setAttribute('role','status');
+  [['Show',()=>showMessage(p[2],'zh-TW',p[IDX[lang]])],['Listen',()=>speak(p[2],'zh-TW',t=>cardStatus.textContent=t)],['Copy',()=>copyText(p[2],t=>cardStatus.textContent=t)],['Use phrase',()=>{from.value=lang;to.value='zh-TW';pin.value=p[IDX[lang]];refreshInput();translate();$('.trans-card').scrollIntoView({behavior:'smooth',block:'start'});}]].forEach(([label,action])=>{const b=el('button','secondary',label);b.type='button';b.onclick=action;actions.append(b);});card.append(cat,native,zh,roman,actions,cardStatus);grid.append(card);
+ }
+}
+for(const c of ['All',...new Set(PHRASES.map(p=>p[0]))]){const b=el('button',null,c);b.type='button';b.onclick=()=>{category=c;renderPhrases();};$('#phraseCategories').append(b);}
+phraseLang.onchange=renderPhrases;$('#phraseSearch').oninput=renderPhrases;renderPhrases();refreshInput();
+$('#translateDocument').onclick=()=>{const text=$('#docText').value.trim();if(!text){$('#docText').focus();$('#docTextStatus').textContent='Paste a short piece of text first.';return;}from.value='zh-TW';to.value='en';pin.value=text.slice(0,500);refreshInput();location.hash='translate';pin.focus();};
+function selectBankPhrases(){category='Banking';$('#phraseSearch').value='';renderPhrases();}
+// Shortcuts use existing phrasebook entries, avoiding a live service in the demonstration.
+for(const [label,index] of [['Open a bank account',4],['Ask for an English menu',8],['Find the MRT',12]]){
+ const b=el('button','secondary',label);b.type='button';b.onclick=()=>{from.value='en';to.value='zh-TW';pin.value=PHRASES[index][1];refreshInput();translate();$('.trans-card').scrollIntoView({behavior:'smooth',block:'start'});};$('#quickStart').append(b);
+}
+
+
+}
+</script>
+</body>
+</html>
